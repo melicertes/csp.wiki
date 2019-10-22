@@ -12,7 +12,7 @@ MeliCERTes CSP is a modular platform that interlaces various services that not o
 - [OwnCloud](https://github.com/owncloud) is used to securely exchange module files within Trust Circles.
 - [Jitsi](https://github.com/jitsi) is for establishing real-time communications channels for quick response and collaboration. 
 
-![CSP Architecture](/Architecture/CSP_Solution_Architecture_4.0.png)
+![CSP Architecture](https://github.com/melicertes/csp/blob/develop/Architecture/CSP_Solution_Architecture_4.0.png)
 
 CSP allows CSIRTs to create and participate in multiple Trust Circles. A Trust Circle can be as narrow or wide as is desirable. Each Trust Circle manages with whom information is exchanged. All members within the Trust Circle are verified through security certificates which are managed by a central Registration Authority (RA).
 
