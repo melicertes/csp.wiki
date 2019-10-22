@@ -1,4 +1,4 @@
-CSP:: Core Service Platform - SMART 2015/1089
+Welcome to the Core Service Platform (CSP)
 --------------------------------------------------------------
 
 
