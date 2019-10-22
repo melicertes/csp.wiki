@@ -1,4 +1,4 @@
-# FAQ:: What can we help you with?
+# What can we help you with?
 This page is an ongoing effort to capture the most frequently asked questions regarding installing and operating the MeliCERTes CSP framework.
 
 
