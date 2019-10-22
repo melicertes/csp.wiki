@@ -26,6 +26,8 @@ Documentation
 
 All of the documentation can be found in this repository in the [documentation folder](/documentation). There you will find the [CSP User Manual](/CSP_User_Manual_v4.0.0.pdf') and [CSP Installation Manual](/CSP_Installation_Manual_v4.0.6.pdf')
 
+### FAQ
+
 Contributing
 ------------
 
