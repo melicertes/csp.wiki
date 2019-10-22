@@ -27,6 +27,7 @@ Documentation
 All of the documentation can be found in this repository in the [documentation folder](/documentation). There you will find the [CSP User Manual](/CSP_User_Manual_v4.0.0.pdf') and [CSP Installation Manual](/CSP_Installation_Manual_v4.0.6.pdf')
 
 ### FAQ
+You can find the most Frequently Asked Questions (FAQ) related to the installation and operation of CSP on the [FAQ wiki page](https://github.com/melicertes/csp/wiki/FAQ). The FAQ wiki page is an ongoing effort to provide solutions to the most common problems that you might run into while installing and/or working with CSP. 
 
 Contributing
 ------------
