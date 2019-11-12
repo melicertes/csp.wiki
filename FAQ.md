@@ -51,4 +51,8 @@ This page is an ongoing effort to capture the most frequently asked questions re
 |:-------------|
 | By default TLS is configured and if your mail server is using SSL then emails will get blocked. Update the configuration in `/opt/csp/modules/vcb/docker-compose.yml`:<br><br>`command sh -c "sleep 10 && java -Xmx512m -Dspring.profiles.active=docker -Dspring.mail.properties.mail.smtp.starttls.enable=true -Dspring.mail.properties.mail.debug=true -Dlogging.level.com=DEBUG -jar server.jar`​<br>​<br>Run the docker command: `docker-compose up -d`​ |
 
+## MISP
+| Why is MISP not working after updating other modules? |
+|:-------------|
+| It is possible that updating another module in CSP may affect the MISP installation. See the [Docker Cheat Sheet](https://github.com/melicertes/csp/wiki/CSP-Docker-Cheat-Sheet) on how to fix this. |  
 
