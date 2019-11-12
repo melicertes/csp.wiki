@@ -1,7 +1,7 @@
 # What can we help you with?
 This page is an ongoing effort to capture the most frequently asked questions regarding installing and operating the MeliCERTes CSP framework.
 
-## Installation Requirements
+## Installation
 | What are the hardware requirements for installing CSP local node? |
 |:-------------|
 | The minimum hardware requirements are 4 x CPU Intel® Xeon® CPU E5-2695 v2 @ 2.40Ghz, 24 GB RAM, 128 GB SSD.​ |
@@ -21,6 +21,11 @@ This page is an ongoing effort to capture the most frequently asked questions re
 | What ports need to be open? |
 |:-------------|
 | To install and operate CSP requires access to the internet, both outbound and inbound. See the Installation Manual for the exact port numbers. |
+
+| How do I know if my local CSP node is correctly installed? |
+|:-------------|
+| See "Check if CSP local node is correctly installed" in the "[How To...](https://github.com/melicertes/csp/wiki/How-To...)" section for detailed instructions to check if your local CSP node correctly installed and operational. |
+
 
 ## Account / OpenAM
 
