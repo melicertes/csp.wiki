@@ -10,6 +10,10 @@ This page is an ongoing effort to capture the most frequently asked questions re
 |:-------------|
 | You can download the initial VM in OVA format from the ENISA portal which needs the following software:​<br>- Hypervisor: VMWare ESXi (free1) or variant, v6.5 or above.​<br>- Windows machine with VSphere / VCenter software to facilitate the import of the virtual machine to the ESXi server.​​ |
 
+| How do I build the software? |
+|:-------------|
+| You do not need to build the software as you can download the initial VM in OVA format. However, if you still want to build the software from the code than follow the instructions in [CSP_BUILD_INSTRUCTIONS](https://github.com/melicertes/csp/blob/develop/csp-apps/CSP_BUILD_INSTRUCTIONS.md).​​ |
+
 | Why do we need Windows and ESXi? |
 |:-------------|
 | The CSP local node is a single VM that can be deployed in any hypervisor such as KVM, ProxMox, ESXi, and Hyper-V. The platform has been tested with ESXi which is why it is recommended.​ |
