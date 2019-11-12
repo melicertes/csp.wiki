@@ -1,6 +1,6 @@
 ### Check if CSP local node is correctly installed
 ***
-This is a checklist to verify the connectivity and proper state of a new CSP local node installation.
+This is a checklist to verify the connectivity and proper state of a new CSP local node installation. These checks are carried out between the local, central, and debug nodes. They cannot be carried out on just the local node.
 
 First, verify that the network/server/application configuration is correct.
 
@@ -10,6 +10,39 @@ First, verify that the network/server/application configuration is correct.
 
 > cd /opt/csp/apache2/ssl/server
  
-> curl --cacert ../ca/common-external-ca.crt   --key csp-external.key   --cert csp-external.crt  https://integration.debug.preprod.melicertes.eu:5443/apiversion/
+> curl --cacert ../ca/common-external-ca.crt   --key csp-external.key   --cert csp-external.crt  https://integration.debug.env.domain:5443/apiversion/
 
-Note: don’t forget to use the correct target url each time
+Note: Remember to use the correct target URL.
+
+<ol>
+  <li>Log in to central.env, add new local CSP to CSP_ALL and nuke</li>
+  <ol>
+    <li>After adding the local CSP to CSP_ALL, click the nuke button</li>
+    <li>Verify that the local CSP received the new team (debug) and that CSP_ALL and CSP_SHARING central trust circles are synced with central.env</li>
+  </ol>
+  <li>Set up LTC::CSP_SHARING for this run</li>
+  <ol>
+    <li>Edit LTC::CSP_SHARING in the local CSP and add only the new team and debug</li>
+    <li>Do the same in the debug.env CMM(TC)</li>
+    <li>When the two teams exist in each others LTC::CSP_SHARING, then all automatic sharing will be exclusively between those two CSPs without spamming other CSP nodes</li>
+  </ol>
+  <li>Configure sharing policies to allow sharing of contacts</li>
+  <ol>
+    <li>In the local CSP go to integration-ui and put “share as is” in the “contact” datatype (this is needed for the CMM test cases)</li>
+    <li>The datatypes “event”, “threat”, “incident” should also be “share as is”</li>
+  </ol>
+  <li>Check if SMTP config is working</li>
+  <ol>
+    <li>Check if the local CSP received any regular reports in the mailbox of the user that was specified as sender in the CSP SMTP configuration. _This is an indication that the services can send/receive emails_</li>
+  </ol>
+  <li>Check MISP configuration</li>
+  <ol>
+    <li>Make sure that the local CSP configured MSIP according to the latest installation manual version. This includes checking configuration values such as MISP.org</li>
+    <li>Verify that the integration user is present</li>
+    <li>Ensure that SSO works and at least one oAM user has a corresponding MISP user</li>
+  </ol>
+</ol>
+
+
+
+
