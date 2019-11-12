@@ -12,7 +12,7 @@ First, verify that the network/server/application configuration is correct.
  
 > curl --cacert ../ca/common-external-ca.crt   --key csp-external.key   --cert csp-external.crt  https://integration.debug.env.domain:5443/apiversion/
 
-Note: Remember to use the correct target URL.
+NB: Remember to use the correct target URL.
 
 <ol>
   <li>Log in to central.env, add new local CSP to CSP_ALL and nuke</li>
@@ -42,6 +42,18 @@ Note: Remember to use the correct target URL.
     <li>Ensure that SSO works and at least one oAM user has a corresponding MISP user</li>
   </ol>
 </ol>
+
+Having passed the above checks, the test cases can be carried out.
+
+Tips
+* Do the first negative test case in IntelMQ at the very end
+** The test case breaks IntelMQ and you want to avoid trying to fix it before you run the rest of the test cases
+** Remember to fix the broken IntelMQ configuration
+* When you have to verify that an event/message arrived successfully at your end, then you can share your own screen with the other party for validation. 
+* If both parties are using Windows, then you can join the conference that was created during the VCB test cases without having to exit the current video conference.
+* In Chrome, if the browser has not been set up to access the MeliCERTes CA certificate, then: 
+** The other party will join the videoconference and the main screen (iframe) will show an error message that https://vc.cert.preprod... is down. The error is due to the unknown certificate warning and fails due to the iframe.
+*** The other party should copy the link that is showing in the middle of the screen (the one that starts with https://vc....) and paste it on a new tab. Then they can bypass the warning and it should take them to a bare Jitsi. They can close this tab and refresh the previous one (the normal videoconference one). The iframe will work now.
 
 
 
