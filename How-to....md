@@ -391,10 +391,15 @@ Create the file and place the key within it:
 Restart MISP, VIPER, and Apache: 
 
 > `cd /opt/csp/modules/misp<MODULEHASH>`
+
 > `docker-compose stop && docker-compose up -d`
+
 > `cd /opt/csp/modules/viper<MODULEHASH>`
+
 > `docker-compose stop && docker-compose up -d`
+
 > `cd /opt/csp/modules/apache<MODULEHASH>`
+
 > `docker-compose stop && docker-compose up -d`
 
 
