@@ -1,5 +1,4 @@
-### Check if CSP local node is correctly installed
-***
+# Check if CSP local node is correctly installed
 This is a checklist to verify the connectivity and proper state of a new CSP local node installation. These checks are carried out between the local, central, and debug nodes. They cannot be carried out on just the local node.
 
 First, verify that the network/server/application configuration is correct.
@@ -54,7 +53,32 @@ Tips
 - In Chrome, if the browser has not been set up to access the MeliCERTes CA certificate, then: 
   - The other party will join the videoconference and the main screen (iframe) will show an error message that https://vc.cert.preprod... is down. The error is due to the unknown certificate warning and fails due to the iframe.
   - The other party should copy the link that is showing in the middle of the screen (the one that starts with https://vc....) and paste it on a new tab. Then they can bypass the warning and it should take them to a bare Jitsi. They can close this tab and refresh the previous one (the normal videoconference one). The iframe will work now.
+***
 
+# Reset local CSP VM to a clean state
+| WARNING: This procedure will reset your local CSP and erase all data |
+|:-------------|
+| The procedure documented below will reset the CSP VM to its initial clean state. There will be a total loss of all data. Please be very careful if and when to execute these instructions.​ |
 
+### Troubleshooting Checks
+The following prerequisites are required for the procedure to be completed
+
+**Prerequisites**
+
+| Required infrastructure/feature | Yes/No |
+|:--------------------------------|:------:|
+| Internet connection​             | Yes    |
+| Command line (terminal) access  | Yes    |
+
+**Required inputs**
+Requested input from supported local CSP:
+1. /tmp/spring.log
+
+### Resetting CSP
+The following commands should be executed to reset:
+
+| Execute at CSP VM prompt |
+|:-------------|
+| ``docker stop `docker ps -q` && docker kill `docker ps -q` && docker rm `docker ps -q -a` ``<br>``docker volume rm `docker volume ls -q` ``<br>``docker rmi `docker images -q` && docker system prune -f && docker volume prune -f && docker network prune -f ``<br>`rm -fr /opt/cspinst/.clientconf* /opt/csp/* /root/*conf /root/*env `<br>`reboot.​ `|
 
 
