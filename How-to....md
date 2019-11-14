@@ -4,12 +4,12 @@ This is a checklist to verify the connectivity and proper state of a new CSP loc
 First, verify that the network/server/application configuration is correct.
 
 1. Run a docker stats to verify that all the services are up
-> docker stats --all --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}" --no-stream | sort
+> `docker stats --all --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}" --no-stream | sort`
 2. Check if the integration layers can communicate with each other. Send the following curl from debug to local, from central to local, and from local to debug.
 
-> cd /opt/csp/apache2/ssl/server
+> `cd /opt/csp/apache2/ssl/server`
  
-> curl --cacert ../ca/common-external-ca.crt   --key csp-external.key   --cert csp-external.crt  https://integration.debug.env.domain:5443/apiversion/
+> `curl --cacert ../ca/common-external-ca.crt   --key csp-external.key   --cert csp-external.crt  https://integration.debug.env.domain:5443/apiversion/`
 
 NB: Remember to use the correct target URL.
 
@@ -85,13 +85,13 @@ The following commands should be executed to reset:
 # Change domain of local CSP
 **Prerequisites**
 
-| Required infrastructure/feature | Yes/No |
-|:--------------------------------|:------:|
-| Internet connection​             | Yes    |
-| Command line (terminal) access  | Yes    |
+| Required infrastructure/feature                           | Yes/No |
+|:----------------------------------------------------------|:------:|
+| Internet connection​                                       | Yes    |
+| Command line (terminal) access                            | Yes    |
 | New certificates from PKI team for local and central CSP  | Yes    |
-| CA chain as received from the PKI service  | Yes    |
-| New IP addresses (optionally) for location change  | Yes    |
+| CA chain as received from the PKI service                 | Yes    |
+| New IP addresses (optionally) for location change         | Yes    |
 
 **Required inputs**
 Input from central CSP:
@@ -162,7 +162,7 @@ The files should be placed in **/opt/csp/downloads**. Verify the names and file 
 
 When the files are in place, a system call to the CSP Installer, from the command line, should be placed:
 
-> curl -v http://localhost:18080/regenerateEnv
+> `curl -v http://localhost:18080/regenerateEnv`
 
 This step will generate 3 background jobs, which will read the updated information and:
 
@@ -195,7 +195,7 @@ The following files should be copied to the `/opt/csp/downloads` directory (from
 The files should be placed in `/opt/csp/downloads`. Verify the names and file content. Note, these files should be for the new domain - not the old one!
 
 When the files are in place, a system call to the CSP Installer, from the command line, should be placed:
-> curl -v http://localhost:18080/regenerateEnv
+> `curl -v http://localhost:18080/regenerateEnv`
 This step will generate 3 background jobs, which will read the updated information and:
 1. Setup new internal certificates for the new domain
 1. Setup new external certificates
@@ -218,18 +218,24 @@ Use the 'reinstall' button to perform a module delete and install, **for each mo
 _**Removing the OpenAM volumes**_
 
 Delete the OpenAM volumes:
-> cd /opt/csp/modules/oam<**hashid**>
-> docker volume list |grep OAM # 3 volumes should appear
-> docker volume rm <volume name from above>  # this should happen for all 3 volumes
-> docker volume create <volume name from above> # this should happen for all 3 volumes
+> `cd /opt/csp/modules/oam<**hashid**>`
+
+> `docker volume list |grep OAM` # 3 volumes should appear
+
+> `docker volume rm <volume name from above>`  # this should happen for all 3 volumes
+
+> `docker volume create <volume name from above>` # this should happen for all 3 volumes
 
 _**Removing the Apache volumes**_
 
 Delete the Apache volume for web agents:
-> cd /opt/csp/modules/apache<**hashid**>
-> docker volume list |grep Web
-> docker volume rm <volume name from above>
-> docker volume create <volume name from above>
+> `cd /opt/csp/modules/apache<**hashid**>`
+
+> `docker volume list | grep Web`
+
+> `docker volume rm <volume name from above>`
+
+> `docker volume create <volume name from above>`
 
 **Output**: the content of files *env and *conf in the /root folder. Note that /root on the CSP Node is on the VM itself, but on the CENTRAL, it is on the ROOT volume. Both outputs should be sent over to the central team for verification.
 
@@ -237,7 +243,7 @@ Delete the Apache volume for web agents:
 _**This step applies to both CENTRAL and CSP Node instances**_
 
 To register again the OpenAM and VHost entries, execute the following command:
-> curl -v http://localhost:18080/recreateOAMVH
+> `curl -v http://localhost:18080/recreateOAMVH`
 
 You should receive a HTTP 200 response. **Note that in the CENTRAL, this has to be within the docker container not on the outside.**
 
@@ -252,5 +258,92 @@ All entries found should mention OAM : true - APC : true for service <A SERVICE 
 
 When this is verified, the CSP should have started and the services should be running and be accessible from their web interfaces.
 ***
+
+# Regenerate External Certificates
+### Troubleshooting Checks
+There are cases where incorrect certificates and/or wrong files with correct extension were provided.
+
+**Prerequisites**
+
+| Required infrastructure/feature                           | Yes/No |
+|:----------------------------------------------------------|:------:|
+| Internet connection​                                       | Yes    |
+| Command line (terminal) access                            | Yes    |
+| Original certificate private key                          | Yes    |
+| Original certificate public key signed by CA              | Yes    |
+| CA chain as received by the PKI service                   | Yes    |
+
+**Required inputs**
+
+Requested input from supported local CSP:
+
+1. `docker ps | grep apache`: shows if apache docker containers are running
+1. `docker logs csp-apache | tail -1000`: shows last 1000 lines of logs of apache
+1. `find /opt/csp/apache2 -exec ls -lrt {} \;`: shows files in directories, plus sizes and date/time of generation
+
+**Checks after input is received**
+1. Check that `csp-apache` is running. If the rest of the services are running and `csp-apache` is not, it is in most cases a certificate problem. Use the first requested output to check if `csp-apache` is listed as a container that is running. It should be.
+1. Check `csp-apache` logs by checking output 2. 
+
+|Sample log that indicates that there are issues with the certificates|
+|:--------------------------------------------------------------------|
+|Executing apache with -f /etc/apache2/httpd.conf<br>AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.19.0.2. Set the 'ServerName' directive globally to suppress this message<br>[Thu May 09 08:06:53.058798 2019] [ssl:emerg] [pid 8:tid 140608194799488] AH02562: Failed to configure certificate viper-ui.cert-ro.prod.melicertes.eu:443:0 (with chain), check /etc/apache2/ssl/server/csp-external.crt<br>[Thu May 09 08:06:53.058851 2019] [ssl:emerg] [pid 8:tid 140608194799488] SSL Library Error: error:0906D06C:PEM routines:PEM_read_bio:no start line (Expecting: TRUSTED CERTIFICATE) -- Bad file contents or format - or even just a forgotten SSLCertificateKeyFile?<br>[Thu May 09 08:06:53.058865 2019] [ssl:emerg] [pid 8:tid 140608194799488] SSL Library Error: error:140DC009:SSL routines:SSL_CTX_use_certificate_chain_file:PEM lib<br>AH00016: Configuration Failed|
+
+Error is "(Expecting: TRUSTED CERTIFICATE) -- Bad file contents or format - or even just a forgotten SSLCertificateKeyFile?"
+
+The checks 1 and 2 should indicate that the certificates are not properly generated.
+
+3. Check output of 3. Make sure there are no 0-size files, all files should have content and the certificate files should be between 1.8K to 2.9K size.
+
+## Solution
+The following processes need to be followed correctly by the local CSP team for the process to succeed. Essentially, the steps recreate the process that is performed by the installer at the initial phase of installation.
+
+### Process 1 of 2: Generating correct certificates
+For this process to succeed, CSP services should be stopped. Please perform this task via the "Services" tab, "STOP" button. Wait until all are stopped.
+
+Verify that services are stopped, by executing `docker ps` - this command should return no entries.
+
+**STEP 1: copying files to CSP VM**
+1. `ca-bundle.crt` <-- CA file, you should obtain by downloading https://pki.dfn-cert.de/melicertes-ca/pub/cacert/chain.txt and removing the 1st line (important step)
+1. `sslprivate.key` <-- private key (CSIRT should have this)
+1. `sslpublic.crt` <-- public key (CSIRT should have received this, signed by the PKI service)
+**The files should be placed in `/tmp`**. Verify the names and file content.
+
+**STEP 2: setup the environment for the re-generation**
+
+a) stop CSP services by pressing the "STOP" Button on the Services page, wait until all services are stopped.
+
+b) login to the terminal and do the following environement variables:
+
+1. **CSPNAME variable**: `export CSPNAME=cert-xx` Note: the name should be adjusted to a CSP. Please modify appropriately for the given CSIRT
+2. **CSPDOMAIN variable**: `export CSPDOMAIN=<env>.<domain>`
+3. **TMPDIR variable**: `export TMPDIR=/tmp`
+
+c) verify you have the correct Docker image already: `docker images | grep jdk`
+
+This should find a result similar to _**thanosa75/alpine-jdk8**_. If the _grep_ does not find the jdk, then it will be pulled at time of script execution which requires internet access.
+
+**STEP 3: execute the certificate regeneration**
+
+In the terminal, execute the following script: `/opt/csp/modules/externalCerts.sh`
+
+|Expected output|
+|:--------------|
+|Files copied correctly<br>...(other output)<br>Process completed successfully, external certificates generated for JKS|
+
+If the wrong names have been used or the files are not found in the folder, or the TMPDIR variable is not the directory where the files should be, then following error message will be shown:
+
+|Error output due to incorrect names or misplacement of files|
+|:--------------|
+|Files not copied correctly or not found in /tmp folder with expected names|
+
+If the certificates are not in the correct name and/or location, then a generic error message will be shown:
+
+|Error output due to incorrect certificates|
+|:--------------|
+|Process has failed. Oups|
+
+In this case get the full output of the command execution. Most likely, certificates are not in correct name and/or location. Start again with STEP 1.
+
 
 
