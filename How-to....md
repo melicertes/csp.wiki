@@ -368,5 +368,37 @@ All entries should mention:
 > OAM : true - APC : true for service <A SERVICE NAME HERE, e.g. misp / rt / intelmq etc>
 
 When this is verified, CSP should have started and the services should be running and be accessible from their web interfaces.
+***
+
+# Fix MISP authkey sharing
+The MISP adapter will not start if the authentication key used to connect the various services together is not properly set or is missing. Follow these steps to fix the problem.
+
+The following steps fix the problem.
+
+Grab authkey from MISP UI: 
+
+1. Log in MISP
+1. Event Actions > Automation 
+1. Copy the highlighted key 
+  
+Create the file and place the key within it:
+> `cd /opt/csp/modules/misp<MODULEHASH>` 
+
+> `docker exec -ti csp-misp /bin/bash `
+
+> `echo {KEY} > /run/secrets/authkey` # {KEY} is the copied key, without the brackets.
+
+Restart MISP, VIPER, and Apache: 
+
+> `cd /opt/csp/modules/misp<MODULEHASH>`
+> `docker-compose stop && docker-compose up -d`
+> `cd /opt/csp/modules/viper<MODULEHASH>`
+> `docker-compose stop && docker-compose up -d`
+> `cd /opt/csp/modules/apache<MODULEHASH>`
+> `docker-compose stop && docker-compose up -d`
+
+
+
+
 
 
