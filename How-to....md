@@ -345,5 +345,28 @@ If the certificates are not in the correct name and/or location, then a generic 
 
 In this case get the full output of the command execution. Most likely, certificates are not in correct name and/or location. Start again with STEP 1.
 
+### Process 2 of 2: Applying generated certificates to installation volumes
+**STEP 1**: Stop CSP
+Stop CSP again (STOP button by the Services tab).
+
+**STEP 2**: Repopulate volume
+Manually execute the following command to repopulate the certificate storage. Check the output of the executed command for errors: `docker run -d --rm -v SSLDatavolume:/ssl_data -v /opt/csp/apache2/ssl/:/mnt thanosa75/alpine-jdk8:slim sh -c "cp -r /mnt/server /mnt/ca /ssl_data"`
+
+**STEP 3**: Restart CSP to re-register OAM and VHOST entries
+Execute the following command: `curl -v http://localhost:18080/recreateOAMVH`
+
+There will be HTTP 200 response if the command is successful. 
+
+**STEP 4**: Start CSP
+Start the CSP instances with the "START" button. When the start process is complete, check **/tmp/spring.log**.
+
+|Expected output|
+|:--------------|
+|ACTIONS COMPLETED" (example: `fgrep "ACTIONS COMPLETED" /tmp/spring.log`)|
+
+All entries should mention:
+> OAM : true - APC : true for service <A SERVICE NAME HERE, e.g. misp / rt / intelmq etc>
+
+When this is verified, CSP should have started and the services should be running and be accessible from their web interfaces.
 
 
